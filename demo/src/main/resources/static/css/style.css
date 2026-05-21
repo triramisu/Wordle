@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+    /* Tone màu Vũ trụ / Quizlet Dark Mode */
+    --bg: #0B0F19;
+    --card-bg: #151C2C;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+
+    /* Gạch chữ */
+    --tile-bg: #0B0F19;
+    --tile-border: #334155;
+    --tile-border-filled: #64748B;
+
+    /* Màu kết quả rực rỡ (Neon vibe) */
+    --absent: #334155;
+    --present: #EAB308; /* Vàng sáng */
+    --correct: #10B981; /* Xanh ngọc Emerald */
+
+    /* Bàn phím */
+    --key-bg: #1E293B;
+    --key-text: #F8FAFC;
+    --key-hover: #475569;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    letter-spacing: -0.01em;
+}
+
+/* --- BẢNG CHỮ (BOARD) --- */
+#board {
+    display: grid;
+    grid-template-rows: repeat(6, 60px);
+    grid-gap: 8px;
+    justify-content: center;
+}
+
+.wordle-row {
+    display: grid;
+    grid-template-columns: repeat(5, 60px);
+    grid-gap: 8px;
+}
+
+.tile {
+    width: 60px; height: 60px; border-radius: 12px; /* Bo góc to hơn, thân thiện hơn */
+    background: var(--tile-bg);
+    border: 2px solid var(--tile-border);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 32px; text-transform: uppercase;
+    color: var(--text-main);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tile.filled {
+    border-color: var(--tile-border-filled);
+    transform: scale(1.05); /* Nảy mạnh hơn một chút khi gõ */
+    box-shadow: 0 0 10px rgba(100, 116, 139, 0.2);
+}
+
+.tile.revealed {
+    color: #FFFFFF;
+    border: none;
+}
+.tile.revealed.correct {
+    background: var(--correct);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); /* Hiệu ứng tỏa sáng khi đúng */
+}
+.tile.revealed.present {
+    background: var(--present);
+}
+.tile.revealed.absent {
+    background: var(--absent);
+    opacity: 0.6; /* Làm mờ chữ sai để tập trung vào chữ đúng */
+}
+
+/* --- BÀN PHÍM (KEYBOARD) --- */
+.keys { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; }
+.key {
+    padding: 16px 12px; border-radius: 8px;
+    background: var(--key-bg); color: var(--key-text);
+    cursor: pointer; font-weight: 600; text-transform: uppercase;
+    flex: 1; text-align: center; font-size: 14px;
+    transition: all 0.2s; user-select: none;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.key:active { transform: scale(0.92); background: var(--key-hover); }
+.key.wide { flex: 1.5; font-size: 13px; background: #334155; }
+.key.absent { background: var(--absent); color: #64748B; opacity: 0.8; }
+.key.present { background: var(--present); color: #111827; }
+.key.correct { background: var(--correct); color: #FFFFFF; }
+
+/* --- THÔNG BÁO --- */
+#msg.win { color: var(--correct); text-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
+#msg.lose { color: #F43F5E; } /* Đỏ hồng rực rỡ */
+
+/* --- FLASHCARD CUSTOM (BẢN DARK MODE) --- */
+.flashcard-modal-content {
+    border-radius: 24px;
+    border: 1px solid #334155;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+.dictionary-line {
+    border-left: 4px solid var(--correct);
+    padding-left: 1.2rem;
+    margin-top: 1.5rem;
+    background: rgba(16, 185, 129, 0.05);
+    padding: 1rem 1rem 1rem 1.2rem;
+    border-radius: 0 12px 12px 0;
+}
+.btn-game-custom {
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+    color: white;
+    border: none;
+    transition: 0.3s;
+}
+.btn-game-custom:hover {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.header-container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    margin-bottom: 1rem;
+    margin-top: 0.5rem;
+}
+
+.avatar-container {
+    position: relative;
+    cursor: pointer;
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid #38BDF8; /* Viền xanh ngọc */
+    background-color: #1E293B;
+    object-fit: cover;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+}
+
+.user-avatar:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
+    border-color: #EAB308; /* Đổi sang viền vàng khi hover */
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <title>Mini Wordle | Vocabulary Builder</title>
+    <link rel="icon" type="image/png" th:href="@{/image/games.png}" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body class="d-flex flex-column align-items-center justify-content-start min-vh-100 py-4">
+
+<div class="text-center mb-3 mt-2">
+    <h1 class="fw-bold mb-1 text-white" style="letter-spacing: 2px; text-shadow: 0 0 20px rgba(255,255,255,0.1);">WORDLE</h1>
+    <p class="small text-uppercase fw-semibold" style="color: #38BDF8; letter-spacing: 3px;">Vocabulary Builder</p>
+</div>
+
+<div id="loadingMsg" class="alert px-4 py-2 small shadow-sm" style="background: #1E293B; border: 1px solid #334155; color: #94A3B8; max-width: 400px; border-radius: 12px;">⏳ Đang tải thư viện từ vựng...</div>
+<div id="msg" class="h5 mb-3 fw-bold text-center" style="height: 24px; transition: 0.3s;"></div>
+
+<div id="board" class="mb-4"></div>
+<div id="keyboard" class="mb-4 w-100 px-2" style="max-width: 500px;"></div>
+
+<div class="d-flex gap-3 mt-2">
+    <button id="newGame" class="btn btn-outline-secondary fw-bold px-4 py-2 rounded-pill text-white border-secondary" disabled>🎮 Chơi ván mới</button>
+    <button id="showFlashcards" class="btn btn-game-custom fw-bold px-4 py-2 rounded-pill">📚 Ôn tập Flashcard</button>
+</div>
+
+<div class="modal fade" id="flashcardModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="flashcard-modal-content w-100 mx-auto" style="max-width: 450px;">
+
+            <div class="modal-header border-0 pb-0 pt-4 px-4 d-flex justify-content-end">
+                <button type="button" class="btn-close btn-close-white opacity-75" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body px-4 pb-4 mt-n2">
+                <div class="mb-2">
+                    <h1 id="fcWord" class="fw-bold text-white mb-1 text-lowercase" style="font-size: 3rem; letter-spacing: -1px; text-shadow: 0 2px 10px rgba(255,255,255,0.1);"></h1>
+                    <span id="fcPhonetic" class="fs-5" style="font-family: serif; color: #38BDF8;"></span>
+                </div>
+
+                <div class="mb-3">
+                    <span id="fcPartOfSpeech" class="badge rounded-pill fw-medium fs-6" style="background: rgba(56, 189, 248, 0.15); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.3);"></span>
+                </div>
+
+                <div class="dictionary-line">
+                    <h5 id="fcMeaning" class="fw-bold mb-3 fs-5" style="color: #EAB308;"></h5>
+                    <p class="mb-2" style="line-height: 1.6; color: #E2E8F0;">
+                        <span class="fw-bold me-1" style="color: #94A3B8;">Def:</span>
+                        <span id="fcEngDef"></span>
+                    </p>
+                    <p class="fst-italic mb-0" style="line-height: 1.6; color: #94A3B8;">
+                        <span class="fw-bold me-1 fst-normal" style="color: #64748B;">Ex:</span>
+                        <span id="fcUsage"></span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="d-flex p-3 gap-2 border-top" style="border-radius: 0 0 24px 24px; border-color: #334155 !important; background: rgba(15, 23, 42, 0.5);">
+                <button id="fcLearned" class="btn fw-bold w-50 py-2 rounded-3 text-white" style="background-color: #10B981; border: none; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);">Đã thuộc (Xóa)</button>
+                <button id="fcNext" class="btn fw-bold w-50 py-2 rounded-3 text-white" style="background: #334155; border: 1px solid #475569;">Từ tiếp theo</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/Wordle.js}"></script>
+<script th:src="@{/js/mainWordle.js}"></script>
+</body>
+</html>
